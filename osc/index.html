@@ -38,10 +38,23 @@
 })();
 </script>
 		<script src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
-	  <!-- <script referrerPolicy="no-referrer-when-downgrade" src="https://dev.visualwebsiteoptimizer.com/cloud-run-test/final/4001376.js" id="vwoCode">
-	 </script>  -->
-		<script referrerpolicy="no-referrer-when-downgrade" src="https://arman.visualwebsiteoptimizer.com/lib/41002013.js" id="vwoCode"></script>
-   <!-- End VWO SmartCode --> 
+	<script>
+    (function () {
+        const accountId = new URLSearchParams(window.location.search).get('id');
+
+        if (!accountId || !/^\d+$/.test(accountId)) {
+            console.error('VWO: Missing or invalid account ID');
+            return;
+        }
+
+        const script = document.createElement('script');
+        script.id = 'vwoCode';
+        script.referrerPolicy = 'no-referrer-when-downgrade';
+        script.src = `https://dev.visualwebsiteoptimizer.com/lib/${accountId}.js`;
+
+        document.head.appendChild(script);
+    })();
+</script>
 	
 	</head>
     <body>
